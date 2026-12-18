@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rater Santi Admin</title>
+<style>
+body{margin:0;background:#100811;color:#fff;font-family:system-ui,"Noto Sans Bengali",sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.box{background:#1d0e1b;border:1px solid #54213d;border-radius:18px;padding:18px;margin:14px 0}h1{font-size:27px}h2{font-size:19px;color:#ff7ba2}label{display:block;font-size:14px;margin:13px 0 5px;color:#d7c6d2}input,textarea{width:100%;box-sizing:border-box;background:#100811;color:white;border:1px solid #63304d;border-radius:10px;padding:12px;font:inherit}textarea{min-height:70px}.btn{background:linear-gradient(100deg,#f02d68,#ff6a19);border:0;border-radius:12px;color:#fff;padding:14px 18px;font-weight:800;font-size:16px;width:100%;margin:8px 0;cursor:pointer}.note{color:#c4b1c0;font-size:13px;line-height:1.7}.success{color:#54e0b1}
+</style></head><body><main class="wrap">
+<h1>Rater Santi — Admin Panel</h1><p class="note">এখানে লেখা/ছবির লিংক বদলে JSON ফাইল ডাউনলোড করুন। তারপর GitHub-এ site-data.json ফাইলটি Replace করে Commit changes দিন।</p>
+<div id="fields"></div>
+<div class="box"><h2>ছবির লিংক</h2><p class="note">ছবি আগে কোনো image hosting-এ আপলোড করে সরাসরি image URL এখানে দিন।</p>
+<label>Hero Banner Image URL</label><input id="img_heroImageText" placeholder="https://...jpg">
+<label>Gallery Image 1 URL</label><input id="img_gallery1Image">
+<label>Gallery Image 2 URL</label><input id="img_gallery2Image">
+<label>Gallery Image 3 URL</label><input id="img_gallery3Image">
+<label>Gallery Image 4 URL</label><input id="img_gallery4Image">
+</div>
+<div class="box"><h2>পেমেন্ট লিংক</h2><label>আপনার payment checkout URL</label><input id="paymentUrl" placeholder="https://..."></div>
+<button class="btn" id="download">site-data.json ডাউনলোড করুন</button>
+<p class="note">ডাউনলোড করা ফাইলটি GitHub repository-র root-এ পুরোনো site-data.json-এর জায়গায় আপলোড করুন। index.html ফাইল আর বদলাতে হবে না। GitHub Pages আপডেট হলে পরিবর্তন সবার ওয়েবসাইটে দেখা যাবে।</p>
+<p id="status" class="success"></p>
+</main>
+<script>
+const defaults = {"texts": {"brandName": "Rater Santi", "statusText": "● সার্ভার সচল", "heroTitle": "রাতের শান্তি — প্রিমিয়াম কালেকশন", "heroDescription": "আপনার প্রিমিয়াম কালেকশন এক জায়গায়। সহজ মেম্বারশিপ, দ্রুত অ্যাক্সেস এবং প্রয়োজনীয় সহায়তা।", "heroImageText": "PREMIUM COLLECTION", "featuresHeading": "✨ মেম্বারশিপ সুবিধা", "feature1Title": "▦ HD কোয়ালিটি", "feature1Desc": "সাপোর্টেড ভিডিও কোয়ালিটি", "feature2Title": "♢ পেমেন্ট", "feature2Desc": "নিরাপদ পেমেন্ট যাচাই", "feature3Title": "☆ সহজ অ্যাক্সেস", "feature3Desc": "মেম্বারদের জন্য নির্দিষ্ট অ্যাক্সেস", "feature4Title": "◷ সাপোর্ট", "feature4Desc": "প্রয়োজনে যোগাযোগের সুবিধা", "galleryHeading": "▣ ভিডিও গ্যালারি ও প্রিভিউ", "gallery1Title": "প্রিভিউ ১", "gallery2Title": "প্রিভিউ ২", "gallery3Title": "প্রিভিউ ৩", "gallery4Title": "প্রিভিউ ৪", "membershipHeading": "💎 প্রিমিয়াম মেম্বারশিপ", "price": "৳৯৯", "membershipButton": "মেম্বারশিপ নিন →", "faqHeading": "❓ সাধারণ প্রশ্ন ও উত্তর", "footerText": "© 2026 Rater Santi. সর্বস্বত্ব সংরক্ষিত।"}, "images": {"gallery1Image": "", "gallery2Image": "", "gallery3Image": "", "gallery4Image": "", "heroImageText": ""}, "links": {"paymentUrl": "#payment"}};
+const fields = document.getElementById('fields');
+const groups = [
+ ['সাইট ও হোমপেজ',['brandName','statusText','heroTitle','heroDescription','heroImageText']],
+ ['সুবিধা',['featuresHeading','feature1Title','feature1Desc','feature2Title','feature2Desc','feature3Title','feature3Desc','feature4Title','feature4Desc']],
+ ['গ্যালারি',['galleryHeading','gallery1Title','gallery2Title','gallery3Title','gallery4Title']],
+ ['মেম্বারশিপ ও FAQ',['membershipHeading','price','membershipButton','faqHeading','footerText']]
+];
+for(const [title,ids] of groups){
+ const box=document.createElement('section');box.className='box';
+ const h=document.createElement('h2');h.textContent=title;box.appendChild(h);
+ for(const id of ids){
+  const label=document.createElement('label');label.textContent=id;box.appendChild(label);
+  const input=(id==='heroDescription'||id==='footerText')?document.createElement('textarea'):document.createElement('input');
+  input.id='txt_'+id;input.value=defaults.texts[id]||'';box.appendChild(input);
+ }
+ fields.appendChild(box);
+}
+for(const [id,value] of Object.entries(defaults.images)){document.getElementById('img_'+id).value=value||'';}
+document.getElementById('paymentUrl').value=defaults.links.paymentUrl||'';
+document.getElementById('download').onclick=()=>{
+ const data={texts:{},images:{},links:{paymentUrl:document.getElementById('paymentUrl').value.trim()}};
+ document.querySelectorAll('[id^="txt_"]').forEach(el=>data.texts[el.id.slice(4)]=el.value);
+ document.querySelectorAll('[id^="img_"]').forEach(el=>data.images[el.id.slice(4)]=el.value.trim());
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-data.json';a.click();URL.revokeObjectURL(a.href);
+ document.getElementById('status').textContent='ফাইল তৈরি হয়েছে। এখন GitHub-এ site-data.json আপলোড করুন।';
+};
+</script></body></html>
