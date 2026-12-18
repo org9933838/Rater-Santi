@@ -7,45 +7,105 @@
 <title>Rater Santi</title>
 <style>
 :root{--bg:#100811;--panel:#1b0d18;--line:#54213d;--pink:#f02d68;--orange:#ff6a19;--muted:#b8a8b6;--green:#45dfad}
-*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at 85% 5%,#451026 0,transparent 38%),linear-gradient(145deg,#100811,#1a0b1a);font-family:system-ui,"Noto Sans Bengali",sans-serif}.wrap{max-width:980px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;background:#100811ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);z-index:3}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:850}.mark{display:inline-block;width:18px;height:18px;border-radius:5px;margin-left:7px;background:linear-gradient(135deg,var(--pink),var(--orange))}.server{font-size:13px;color:#61e6bb;border:1px solid #276f5b;background:#10251f;padding:8px 13px;border-radius:30px}
-.hero{padding:35px 0 20px}.panel{background:linear-gradient(145deg,#25101f,#160b17);border:1px solid var(--line);border-radius:26px;padding:25px}.tag{display:inline-block;background:#42152b;color:#ff80a9;border:1px solid #8d2b53;border-radius:30px;padding:8px 14px;font-size:13px;font-weight:750}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin:18px 0 10px}.intro{color:var(--muted);line-height:1.7;font-size:16px}.art{height:230px;margin-top:22px;border-radius:20px;background:linear-gradient(120deg,#681637,#27132d 55%,#a12c3b);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}.art b{font-size:clamp(27px,6vw,48px);text-shadow:0 3px 18px #0008}.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--orange));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 25px #0006}
-.counter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;padding:16px 18px;border:1px solid var(--line);border-radius:17px;background:#180b18}.live{color:#ff739b;font-weight:750}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 12px var(--green)}.number{font-size:26px;font-weight:850}.muted{color:var(--muted);font-size:13px}
-section{padding:17px 0 12px}h2{font-size:25px;margin:0 0 15px}.features,.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:linear-gradient(145deg,#25101f,#190d19);border:1px solid var(--line);border-radius:18px;padding:17px}.tile small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}.thumb{height:135px;border-radius:13px;background:linear-gradient(135deg,#6c193b,#2a1530,#a23a39);display:grid;place-items:center;font-size:30px;margin-bottom:12px}.price{border:1px solid #873052;background:linear-gradient(120deg,#35122b,#211021);border-radius:22px;padding:22px}.amount{font-size:42px;font-weight:850}.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(100deg,var(--pink),var(--orange));padding:15px;border-radius:15px;font-weight:850;margin-top:15px}.faq{margin-bottom:10px}.faq p{color:var(--muted);line-height:1.65;margin-bottom:0}footer{text-align:center;color:var(--muted);padding:25px 0 110px;border-top:1px solid var(--line);margin-top:25px;font-size:13px}.sticky{position:fixed;bottom:0;left:0;right:0;background:#100811ed;border-top:1px solid var(--line);padding:10px 15px}.stickyin{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.sticky .btn{margin:0;min-width:60%;padding:13px}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:radial-gradient(ellipse at 85% 5%,#451026 0,transparent 38%),linear-gradient(145deg,#100811,#1a0b1a);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;background:#100811ed;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);z-index:3}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:850}
+.mark{display:inline-block;width:18px;height:18px;border-radius:5px;margin-left:7px;background:linear-gradient(135deg,var(--pink),var(--orange))}
+.server{font-size:13px;color:#61e6bb;border:1px solid #276f5b;background:#10251f;padding:8px 13px;border-radius:30px}
+.hero{padding:35px 0 20px}
+.panel{background:linear-gradient(145deg,#25101f,#160b17);border:1px solid var(--line);border-radius:26px;padding:25px}
+.tag{display:inline-block;background:#42152b;color:#ff80a9;border:1px solid #8d2b53;border-radius:30px;padding:8px 14px;font-size:13px;font-weight:750}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin:18px 0 10px}
+.intro{color:var(--muted);line-height:1.7;font-size:16px}
+.art{height:230px;margin-top:22px;border-radius:20px;background:linear-gradient(120deg,#681637,#27132d 55%,#a12c3b);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.art b{font-size:clamp(27px,6vw,48px);text-shadow:0 3px 18px #0008}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--orange));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 25px #0006}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;padding:16px 18px;border:1px solid var(--line);border-radius:17px;background:#180b18}
+.live{color:#ff739b;font-weight:750}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 12px var(--green)}
+.number{font-size:26px;font-weight:850}
+.muted{color:var(--muted);font-size:13px}
+section{padding:17px 0 12px}
+h2{font-size:25px;margin:0 0 15px}
+.features,.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:linear-gradient(145deg,#25101f,#190d19);border:1px solid var(--line);border-radius:18px;padding:17px}
+.tile small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.thumb{height:135px;border-radius:13px;background:linear-gradient(135deg,#6c193b,#2a1530,#a23a39);display:grid;place-items:center;font-size:30px;margin-bottom:12px}
+.price{border:1px solid #873052;background:linear-gradient(120deg,#35122b,#211021);border-radius:22px;padding:22px}
+.amount{font-size:42px;font-weight:850}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(100deg,var(--pink),var(--orange));padding:15px;border:0;border-radius:15px;font-weight:850;margin-top:15px;font-size:16px;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.payment-form{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.payment-form label{display:block;font-size:14px;margin:0 0 7px}
+.payment-form input{display:block;width:100%;padding:14px;margin:0 0 14px;border:1px solid var(--line);border-radius:11px;background:#100811;color:#fff;font:inherit;outline:none}
+.payment-form input:focus{border-color:var(--pink)}
+.payment-message{min-height:20px;color:#ffb2c8;line-height:1.5;margin:12px 0 0}
+.faq{margin-bottom:10px}
+.faq p{color:var(--muted);line-height:1.65;margin-bottom:0}
+footer{text-align:center;color:var(--muted);padding:25px 0 110px;border-top:1px solid var(--line);margin-top:25px;font-size:13px}
+.sticky{position:fixed;bottom:0;left:0;right:0;background:#100811ed;border-top:1px solid var(--line);padding:10px 15px;z-index:4}
+.stickyin{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky .btn{margin:0;min-width:60%;padding:13px}
 @media(min-width:700px){.features{grid-template-columns:repeat(4,1fr)}.gallery{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><div class="brand" id="brandName">Rater Santi<span class="mark"></span></div><div class="server" id="statusText">● সার্ভার সচল</div></div></header>
+
 <main class="wrap">
 <div class="hero"><div class="panel">
 <span class="tag">★ PREMIUM COLLECTION</span>
 <h1 id="heroTitle">রাতের শান্তি — প্রিমিয়াম কালেকশন</h1>
 <p class="intro" id="heroDescription">আপনার প্রিমিয়াম কালেকশন এক জায়গায়। সহজ মেম্বারশিপ, দ্রুত অ্যাক্সেস এবং প্রয়োজনীয় সহায়তা।</p>
 <div class="art"><b id="heroImageText">PREMIUM<br>COLLECTION</b><div class="play">▶</div></div>
-
 </div></div>
+
 <section><h2 id="featuresHeading">✨ মেম্বারশিপ সুবিধা</h2><div class="features">
 <div class="tile"><b id="feature1Title">▦ HD কোয়ালিটি</b><small id="feature1Desc">সাপোর্টেড ভিডিও কোয়ালিটি</small></div>
 <div class="tile"><b id="feature2Title">♢ পেমেন্ট</b><small id="feature2Desc">নিরাপদ পেমেন্ট যাচাই</small></div>
 <div class="tile"><b id="feature3Title">☆ সহজ অ্যাক্সেস</b><small id="feature3Desc">মেম্বারদের জন্য নির্দিষ্ট অ্যাক্সেস</small></div>
 <div class="tile"><b id="feature4Title">◷ সাপোর্ট</b><small id="feature4Desc">প্রয়োজনে যোগাযোগের সুবিধা</small></div>
 </div></section>
+
 <section><h2 id="galleryHeading">▣ ভিডিও গ্যালারি ও প্রিভিউ</h2><div class="gallery">
 <div class="tile"><div class="thumb" id="gallery1Image">▶</div><b>প্রিভিউ ১</b><small>আপনার অনুমতিপ্রাপ্ত ভিডিও যোগ করুন</small></div>
 <div class="tile"><div class="thumb" id="gallery2Image">▶</div><b>প্রিভিউ ২</b><small>আপনার অনুমতিপ্রাপ্ত ভিডিও যোগ করুন</small></div>
 <div class="tile"><div class="thumb" id="gallery3Image">▶</div><b>প্রিভিউ ৩</b><small>আপনার অনুমতিপ্রাপ্ত ভিডিও যোগ করুন</small></div>
 <div class="tile"><div class="thumb" id="gallery4Image">▶</div><b>প্রিভিউ ৪</b><small>আপনার অনুমতিপ্রাপ্ত ভিডিও যোগ করুন</small></div>
 </div></section>
-<section><h2 id="membershipHeading">💎 প্রিমিয়াম মেম্বারশিপ</h2><div class="price"><div class="muted">এককালীন পেমেন্ট</div><div class="amount" id="price">৳৯৯</div><div class="muted">পেমেন্ট ও মেম্বারশিপের শর্ত আগে দেখে নিন।</div><a class="btn" id="membershipButton" href="#payment">মেম্বারশিপ নিন →</a><p class="muted">আপনার নিজের NagorikPay merchant checkout URL যুক্ত করতে হবে।</p></div></section>
+
+<section><h2 id="membershipHeading">💎 প্রিমিয়াম মেম্বারশিপ</h2>
+<div class="price">
+<div class="muted">এককালীন পেমেন্ট</div>
+<div class="amount" id="price">৳৯৯</div>
+<div class="muted">পেমেন্ট সম্পন্ন করতে আপনার নাম ও মোবাইল নম্বর দিন।</div>
+<button class="btn" id="membershipButton" type="button">মেম্বারশিপ নিন →</button>
+
+<form class="payment-form" id="paymentForm">
+<label for="customerName">আপনার নাম</label>
+<input id="customerName" name="name" type="text" autocomplete="name" placeholder="আপনার নাম লিখুন" required maxlength="100">
+<label for="customerPhone">মোবাইল নম্বর</label>
+<input id="customerPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required maxlength="11">
+<button class="btn" id="continuePayment" type="submit">পেমেন্ট করুন →</button>
+<p class="payment-message" id="paymentMessage" role="status" aria-live="polite"></p>
+</form>
+</div></section>
+
 <section><h2 id="faqHeading">❓ সাধারণ প্রশ্ন ও উত্তর</h2>
 <div class="tile faq"><b>পেমেন্টের পর কীভাবে অ্যাক্সেস পাব?</b><p>সার্ভার থেকে পেমেন্ট যাচাই হওয়ার পর অ্যাক্সেস দেওয়া হবে।</p></div>
 <div class="tile faq"><b>পেমেন্টে সমস্যা হলে কী করব?</b><p>ট্রানজ্যাকশন আইডিসহ সাপোর্টে যোগাযোগ করুন।</p></div>
 </section>
 </main>
-<footer>গোপনীয়তা নীতি · ব্যবহারের শর্তাবলি · রিফান্ড নীতি · যোগাযোগ<br><br><span id="footerText">© 2026 Rater Santi. সর্বস্বত্ব সংরক্ষিত।</span></footer>
-<div class="sticky"><div class="stickyin"><div><span class="muted">এককালীন পেমেন্ট</span><br><b>৳৯৯</b></div><a class="btn" href="#payment">ইনস্ট্যান্ট জয়েন করুন →</a></div></div>
 
+<footer>গোপনীয়তা নীতি · ব্যবহারের শর্তাবলি · রিফান্ড নীতি · যোগাযোগ<br><br><span id="footerText">© 2026 Rater Santi. সর্বস্বত্ব সংরক্ষিত।</span></footer>
+
+<div class="sticky"><div class="stickyin">
+<div><span class="muted">এককালীন পেমেন্ট</span><br><b>৳৯৯</b></div>
+<button class="btn" id="stickyMembershipButton" type="button">ইনস্ট্যান্ট জয়েন করুন →</button>
+</div></div>
 
 <script>
 (async function(){
@@ -53,22 +113,88 @@ section{padding:17px 0 12px}h2{font-size:25px;margin:0 0 15px}.features,.gallery
     const response = await fetch('./site-data.json?v=' + Date.now());
     if (!response.ok) return;
     const data = await response.json();
-    const setText = (id, value) => { const el=document.getElementById(id); if(el && value !== undefined) el.textContent=value; };
-    Object.entries(data.texts || {}).forEach(([id,value])=>setText(id,value));
-    if(data.images){
-      Object.entries(data.images).forEach(([id,url])=>{
-        const el=document.getElementById(id);
-        if(el && url){
-          if(el.classList.contains('thumb')) { el.style.backgroundImage=`linear-gradient(#160b1766,#160b1766),url("${url}")`; el.style.backgroundSize='cover'; el.style.backgroundPosition='center'; el.textContent=''; }
-          else if(id==='heroImageText') { const art=el.parentElement; art.style.backgroundImage=`linear-gradient(#160b1766,#160b1766),url("${url}")`; art.style.backgroundSize='cover'; art.style.backgroundPosition='center'; }
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el && value !== undefined) el.textContent = value;
+    };
+    Object.entries(data.texts || {}).forEach(([id,value]) => setText(id,value));
+    if (data.images) {
+      Object.entries(data.images).forEach(([id,url]) => {
+        const el = document.getElementById(id);
+        if (el && url) {
+          if (el.classList.contains('thumb')) {
+            el.style.backgroundImage = `linear-gradient(#160b1766,#160b1766),url("${url}")`;
+            el.style.backgroundSize = 'cover';
+            el.style.backgroundPosition = 'center';
+            el.textContent = '';
+          } else if (id === 'heroImageText') {
+            const art = el.parentElement;
+            art.style.backgroundImage = `linear-gradient(#160b1766,#160b1766),url("${url}")`;
+            art.style.backgroundSize = 'cover';
+            art.style.backgroundPosition = 'center';
+          }
         }
       });
     }
-    if(data.links?.paymentUrl){
-      ['membershipButton'].forEach(id=>{const el=document.getElementById(id);if(el)el.href=data.links.paymentUrl;});
+  } catch(e) {
+    console.log('Site content file not configured yet.');
+  }
+})();
+
+(function(){
+  const WORKER = "https://rater-santi-payment.saikatmd7373.workers.dev";
+  const form = document.getElementById("paymentForm");
+  const message = document.getElementById("paymentMessage");
+  const nameInput = document.getElementById("customerName");
+  const phoneInput = document.getElementById("customerPhone");
+  const submitButton = document.getElementById("continuePayment");
+
+  function showPaymentForm() {
+    form.style.display = "block";
+    form.scrollIntoView({behavior:"smooth", block:"center"});
+    nameInput.focus({preventScroll:true});
+  }
+
+  document.getElementById("membershipButton").addEventListener("click", showPaymentForm);
+  document.getElementById("stickyMembershipButton").addEventListener("click", showPaymentForm);
+
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+
+    if (!name) {
+      message.textContent = "আপনার নাম লিখুন।";
+      nameInput.focus();
+      return;
     }
-  } catch(e) { console.log('Site content file not configured yet.'); }
+    if (!/^01[3-9]\d{8}$/.test(phone)) {
+      message.textContent = "সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন।";
+      phoneInput.focus();
+      return;
+    }
+
+    submitButton.disabled = true;
+    message.textContent = "পেমেন্ট তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...";
+
+    try {
+      const response = await fetch(WORKER + "/create-payment", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({name:name, phone:phone})
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.status || !result.payment_url) {
+        throw new Error(result.message || "পেমেন্ট তৈরি করা যায়নি।");
+      }
+      window.location.href = result.payment_url;
+    } catch(error) {
+      message.textContent = error.message || "সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+      submitButton.disabled = false;
+    }
+  });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
