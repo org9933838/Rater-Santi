@@ -23,7 +23,7 @@ section{padding:17px 0 12px}h2{font-size:25px;margin:0 0 15px}.features,.gallery
 <h1>রাতের শান্তি — প্রিমিয়াম কালেকশন</h1>
 <p class="intro">আপনার প্রিমিয়াম কালেকশন এক জায়গায়। সহজ মেম্বারশিপ, দ্রুত অ্যাক্সেস এবং প্রয়োজনীয় সহায়তা।</p>
 <div class="art"><b>PREMIUM<br>COLLECTION</b><div class="play">▶</div></div>
-<div class="counter"><div><div class="live"><span class="dot"></span>এখন অনলাইনে</div><div class="muted">প্রকৃত সক্রিয় ওয়েবসাইট ভিজিটর</div></div><div class="number"><span id="onlineCount">লোড হচ্ছে…</span> জন</div></div>
+
 </div></div>
 <section><h2>✨ মেম্বারশিপ সুবিধা</h2><div class="features">
 <div class="tile"><b>▦ HD কোয়ালিটি</b><small>সাপোর্টেড ভিডিও কোয়ালিটি</small></div>
@@ -45,35 +45,5 @@ section{padding:17px 0 12px}h2{font-size:25px;margin:0 0 15px}.features,.gallery
 </main>
 <footer>গোপনীয়তা নীতি · ব্যবহারের শর্তাবলি · রিফান্ড নীতি · যোগাযোগ<br><br>© 2026 Rater Santi. সর্বস্বত্ব সংরক্ষিত।</footer>
 <div class="sticky"><div class="stickyin"><div><span class="muted">এককালীন পেমেন্ট</span><br><b>৳৯৯</b></div><a class="btn" href="#payment">ইনস্ট্যান্ট জয়েন করুন →</a></div></div>
-<script type="module">
-/* Firebase setup is required for a REAL live visitor count. */
-const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT",
-  appId: "YOUR_FIREBASE_APP_ID"
-};
-const output = document.getElementById("onlineCount");
-try {
-  if (firebaseConfig.apiKey.startsWith("YOUR_")) throw new Error("Firebase not configured");
-  const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,onDisconnect,set}] = await Promise.all([
-    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
-    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
-  ]);
-  const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app);
-  await signInAnonymously(auth);
-  const uid=auth.currentUser.uid, own=ref(db,"presence/"+uid);
-  await onDisconnect(own).remove();
-  await set(own,{online:true,lastSeen:Date.now()});
-  onValue(ref(db,"presence"),snapshot=>{
-    const entries=snapshot.val()||{};
-    output.textContent=Object.keys(entries).length.toLocaleString("bn-BD");
-  },()=>{output.textContent="সংযোগ নেই";});
-} catch(err) {
-  output.textContent="সেটআপ বাকি";
-  console.warn("Live counter setup:",err.message);
-}
-</script>
+
 </body></html>
